@@ -34,8 +34,9 @@
   .ghost{ background:#fff; color:#444; border:1px solid var(--line); }
   #out{ white-space:pre-wrap; background:#fff; border:1px solid var(--line); border-radius:10px;
         padding:12px; font-size:14px; margin-top:10px; display:none; }
+  @page{ margin:0; }
   @media print{
-    body{ background:#fff; padding:0; max-width:none; font-size:12px; }
+    body{ background:#fff; padding:10mm 12mm; max-width:none; font-size:12px; }
     .actions, #out{ display:none !important; }
     .card{ border:none; padding:4px 0; margin:0; break-inside:avoid; }
     .card h2{ margin:6px 0 2px; }
