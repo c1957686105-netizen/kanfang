@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>墨尔本代看房清单</title>
+<style>
+  :root{ --accent:#2f6f4f; --line:#e2e2e2; --bg:#f7f7f5; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+        background:var(--bg); color:#1c1c1c; line-height:1.6; padding:16px; max-width:680px; margin:0 auto; }
+  h1{ font-size:20px; margin:4px 0 16px; }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+  .card h2{ font-size:15px; color:var(--accent); margin:0 0 10px; letter-spacing:.5px; }
+  .row{ margin:10px 0; }
+  label.field{ display:block; font-size:14px; color:#444; margin-bottom:4px; }
+  input[type=text]{ width:100%; font-size:16px; padding:9px 11px; border:1px solid var(--line);
+        border-radius:8px; background:#fafafa; }
+  textarea{ width:100%; font-size:16px; padding:9px 11px; border:1px solid var(--line);
+        border-radius:8px; background:#fafafa; resize:vertical; min-height:80px; font-family:inherit; }
+  .inline{ display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; }
+  .inline .lab{ font-size:14px; color:#444; }
+  .num{ width:70px !important; display:inline-block; }
+  .opt{ position:relative; }
+  .opt input{ position:absolute; opacity:0; width:0; height:0; }
+  .opt span{ display:inline-block; padding:7px 14px; border:1.5px solid var(--line); border-radius:20px;
+        font-size:15px; background:#fafafa; cursor:pointer; user-select:none; transition:.15s; }
+  .opt input:checked + span{ background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  .group{ display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin-top:4px; }
+  .group .gname{ font-size:14px; color:#444; margin-right:2px; }
+  .actions{ display:flex; gap:10px; position:sticky; bottom:0; padding:12px 0 4px; background:linear-gradient(transparent,var(--bg) 30%); }
+  button{ flex:1; font-size:16px; padding:13px; border:none; border-radius:10px; font-weight:600; cursor:pointer; }
+  .primary{ background:var(--accent); color:#fff; }
+  .ghost{ background:#fff; color:#444; border:1px solid var(--line); }
+  #out{ white-space:pre-wrap; background:#fff; border:1px solid var(--line); border-radius:10px;
+        padding:12px; font-size:14px; margin-top:10px; display:none; }
+  @media print{
+    body{ background:#fff; padding:0; max-width:none; font-size:12px; }
+    .actions, #out{ display:none !important; }
+    .card{ border:none; padding:4px 0; margin:0; break-inside:avoid; }
+    .card h2{ margin:6px 0 2px; }
+    h1{ font-size:16px; }
+    input[type=text], textarea{ border:none; background:none; padding:0; }
+    .opt span{ border:none !important; background:none !important; color:#000 !important;
+        padding:1px 8px 1px 0; font-weight:400 !important; }
+    .opt span::before{ content:"☐ "; }
+    .opt input:checked + span::before{ content:"☑ "; }
+    .group{ gap:2px 6px; }
+  }
+</style>
+</head>
+<body>
+<h1>🏠 墨尔本代看房清单</h1>
+
+<div class="card">
+  <div class="row"><label class="field" for="addr">地址</label><input type="text" id="addr"></div>
+  <div class="row inline"><span class="lab">租金 $</span><input type="text" id="rent" class="num"><span class="lab">/周</span></div>
+</div>
+
+<div class="card">
+  <h2>位置</h2>
+  <div class="row inline">
+    <span class="lab">到车站</span><input type="text" id="t_station" class="num"><span class="lab">分</span>
+    <span class="lab">到超市</span><input type="text" id="t_market" class="num"><span class="lab">分</span>
+    <span class="lab">到校</span><input type="text" id="t_school" class="num"><span class="lab">分</span>
+  </div>
+  <div class="group" data-radio="噪音">
+    <span class="gname">噪音</span>
+    <label class="opt"><input type="radio" name="noise" value="安静"><span>安静</span></label>
+    <label class="opt"><input type="radio" name="noise" value="一般"><span>一般</span></label>
+    <label class="opt"><input type="radio" name="noise" value="吵"><span>吵</span></label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>房间</h2>
+  <div class="group" data-radio="采光">
+    <span class="gname">采光</span>
+    <label class="opt"><input type="radio" name="light" value="好"><span>好</span></label>
+    <label class="opt"><input type="radio" name="light" value="一般"><span>一般</span></label>
+  </div>
+  <div class="group" data-radio="隔音">
+    <span class="gname">隔音</span>
+    <label class="opt"><input type="radio" name="sound" value="好"><span>好</span></label>
+    <label class="opt"><input type="radio" name="sound" value="差"><span>差</span></label>
+  </div>
+  <div class="row inline"><span class="lab">面积约</span><input type="text" id="area" class="num"><span class="lab">平</span></div>
+  <div class="group" data-check="房间">
+    <label class="opt"><input type="checkbox" value="地毯干净"><span>地毯干净</span></label>
+    <label class="opt"><input type="checkbox" value="墙壁完好"><span>墙壁完好</span></label>
+    <label class="opt"><input type="checkbox" value="有空调"><span>有空调</span></label>
+    <label class="opt"><input type="checkbox" value="有衣柜"><span>有衣柜</span></label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>厨房</h2>
+  <div class="group" data-radio="灶台"><span class="gname">灶台</span>
+    <label class="opt"><input type="radio" name="stove" value="正常"><span>正常</span></label>
+    <label class="opt"><input type="radio" name="stove" value="不正常"><span>不正常</span></label>
+  </div>
+  <div class="group" data-radio="厨房水压"><span class="gname">水压</span>
+    <label class="opt"><input type="radio" name="k_water" value="大"><span>大</span></label>
+    <label class="opt"><input type="radio" name="k_water" value="小"><span>小</span></label>
+  </div>
+  <div class="group" data-radio="厨房下水"><span class="gname">下水</span>
+    <label class="opt"><input type="radio" name="k_drain" value="快"><span>快</span></label>
+    <label class="opt"><input type="radio" name="k_drain" value="慢"><span>慢</span></label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>卫生间</h2>
+  <div class="group" data-radio="花洒水压"><span class="gname">花洒水压</span>
+    <label class="opt"><input type="radio" name="b_water" value="大"><span>大</span></label>
+    <label class="opt"><input type="radio" name="b_water" value="小"><span>小</span></label>
+  </div>
+  <div class="group" data-radio="卫生间下水"><span class="gname">下水</span>
+    <label class="opt"><input type="radio" name="b_drain" value="通畅"><span>通畅</span></label>
+    <label class="opt"><input type="radio" name="b_drain" value="堵"><span>堵</span></label>
+  </div>
+  <div class="group" data-radio="异味"><span class="gname">气味</span>
+    <label class="opt"><input type="radio" name="b_smell" value="无异味"><span>无异味</span></label>
+    <label class="opt"><input type="radio" name="b_smell" value="有异味"><span>有异味</span></label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>公区</h2>
+  <div class="row inline"><span class="lab">电梯</span><input type="text" id="lift" class="num"><span class="lab">部</span></div>
+  <div class="group" data-radio="垃圾房"><span class="gname">垃圾房</span>
+    <label class="opt"><input type="radio" name="trash" value="近"><span>近</span></label>
+    <label class="opt"><input type="radio" name="trash" value="远"><span>远</span></label>
+  </div>
+  <div class="group" data-radio="快递代收"><span class="gname">快递代收</span>
+    <label class="opt"><input type="radio" name="parcel" value="可以"><span>可以</span></label>
+    <label class="opt"><input type="radio" name="parcel" value="不可以"><span>不可以</span></label>
+  </div>
+  <div class="group" data-check="设施"><span class="gname">设施</span>
+    <label class="opt"><input type="checkbox" value="健身房"><span>健身房</span></label>
+    <label class="opt"><input type="checkbox" value="游泳池"><span>游泳池</span></label>
+    <label class="opt"><input type="checkbox" value="游戏室"><span>游戏室</span></label>
+    <label class="opt"><input type="checkbox" value="学习区"><span>学习区</span></label>
+    <label class="opt"><input type="checkbox" value="公共区"><span>公共区</span></label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>当场问中介</h2>
+  <div class="group" data-radio="宠物"><span class="gname">宠物</span>
+    <label class="opt"><input type="radio" name="pet" value="可"><span>可</span></label>
+    <label class="opt"><input type="radio" name="pet" value="否"><span>否</span></label>
+  </div>
+  <div class="group" data-radio="包bill"><span class="gname">包 bill</span>
+    <label class="opt"><input type="radio" name="bill" value="是"><span>是</span></label>
+    <label class="opt"><input type="radio" name="bill" value="否"><span>否</span></label>
+  </div>
+  <div class="row"><label class="field" for="utility">水电平均情况</label><input type="text" id="utility"></div>
+</div>
+
+<div class="card">
+  <h2>结论</h2>
+  <div class="group" data-radio="结论">
+    <label class="opt"><input type="radio" name="verdict" value="强烈推荐"><span>强烈推荐</span></label>
+    <label class="opt"><input type="radio" name="verdict" value="还行"><span>还行</span></label>
+    <label class="opt"><input type="radio" name="verdict" value="算了"><span>算了</span></label>
+  </div>
+  <div class="group" data-check="记录">
+    <label class="opt"><input type="checkbox" value="照片已拍"><span>照片已拍</span></label>
+    <label class="opt"><input type="checkbox" value="视频已拍"><span>视频已拍</span></label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>备注</h2>
+  <textarea id="note" placeholder="其他想记的：户型、楼层、看房感受、客户要补问的事……"></textarea>
+</div>
+
+<div class="actions">
+  <button class="primary" onclick="genText()">生成 / 复制结果</button>
+  <button class="ghost" onclick="window.print()">导出 PDF</button>
+  <button class="ghost" onclick="clearAll()">清空</button>
+</div>
+<div id="out"></div>
+
+<script>
+function val(id){ return (document.getElementById(id).value||'').trim(); }
+function radio(name){ const el=document.querySelector('input[name="'+name+'"]:checked'); return el?el.value:''; }
+function checks(sel){ return [...document.querySelectorAll(sel+' input:checked')].map(e=>e.value); }
+function marks(sel){ return [...document.querySelectorAll(sel+' input[type=checkbox]')].map(e=>e.value+(e.checked?'✓':'✗')).join('　'); }
+
+function genText(){
+  let L=[];
+  L.push('🏠 墨尔本代看房清单');
+  L.push('地址：'+val('addr'));
+  L.push('租金：$'+val('rent')+'/周');
+  L.push('');
+  L.push('【位置】到车站 '+val('t_station')+' 分 / 超市 '+val('t_market')+' 分 / 校 '+val('t_school')+' 分');
+  L.push('噪音：'+radio('noise'));
+  L.push('');
+  L.push('【房间】采光：'+radio('light')+'　隔音：'+radio('sound')+'　面积约 '+val('area')+' 平');
+  L.push('  '+marks('[data-check="房间"]'));
+  L.push('');
+  L.push('【厨房】灶台'+radio('stove')+'　水压'+radio('k_water')+'　下水'+radio('k_drain'));
+  L.push('');
+  L.push('【卫生间】花洒水压'+radio('b_water')+'　下水'+radio('b_drain')+'　'+radio('b_smell'));
+  L.push('');
+  L.push('【公区】电梯 '+val('lift')+' 部　垃圾房'+radio('trash')+'　快递代收：'+radio('parcel'));
+  L.push('  设施：'+marks('[data-check="设施"]'));
+  L.push('');
+  L.push('【中介】宠物：'+radio('pet')+'　包bill：'+radio('bill')+'　水电：'+val('utility'));
+  L.push('');
+  L.push('【结论】'+radio('verdict')+'　'+checks('[data-check="记录"]').join('、'));
+  const note=val('note'); if(note){ L.push(''); L.push('【备注】'+note); }
+  const text=L.join('\n');
+  const out=document.getElementById('out');
+  out.style.display='block'; out.textContent=text;
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(
+    ()=>flash('已复制到剪贴板 ✓'), ()=>flash('已生成，长按下方文字复制')); }
+  else flash('已生成，长按下方文字复制');
+  out.scrollIntoView({behavior:'smooth'});
+}
+function flash(msg){ const o=document.getElementById('out'); const b=document.createElement('div');
+  b.textContent=msg; b.style.cssText='color:#2f6f4f;font-weight:600;margin-bottom:6px;'; o.prepend(b);
+  setTimeout(()=>b.remove(),2500); }
+function clearAll(){ if(!confirm('清空全部填写内容？'))return;
+  document.querySelectorAll('input[type=text],textarea').forEach(e=>e.value='');
+  document.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(e=>e.checked=false);
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  document.getElementById('out').style.display='none'; window.scrollTo({top:0,behavior:'smooth'}); }
+
+/* ---- 自动保存：边填边存本地，下次打开自动恢复 ---- */
+const KEY='kanfang_draft_v1';
+function save(){
+  const d={text:{},radio:{},check:{}};
+  document.querySelectorAll('input[type=text],textarea').forEach(e=>{ if(e.id) d.text[e.id]=e.value; });
+  document.querySelectorAll('input[type=radio]:checked').forEach(e=>{ d.radio[e.name]=e.value; });
+  document.querySelectorAll('input[type=checkbox]').forEach(e=>{ d.check[e.value]=e.checked; });
+  try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){}
+}
+function load(){
+  let d; try{ d=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return; }
+  if(!d) return;
+  Object.entries(d.text||{}).forEach(([id,v])=>{ const el=document.getElementById(id); if(el) el.value=v; });
+  Object.entries(d.radio||{}).forEach(([name,v])=>{ const el=document.querySelector('input[name="'+name+'"][value="'+v+'"]'); if(el) el.checked=true; });
+  Object.entries(d.check||{}).forEach(([v,on])=>{ const el=document.querySelector('input[type=checkbox][value="'+v+'"]'); if(el) el.checked=!!on; });
+}
+document.addEventListener('input', save);
+document.addEventListener('change', save);
+window.addEventListener('DOMContentLoaded', load);
+</script>
+</body>
+</html>
