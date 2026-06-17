@@ -48,6 +48,15 @@
     .opt input:checked + span::before{ content:"☑ "; }
     .group{ gap:2px 6px; }
   }
+  /* 网页自带 PDF 导出时套用的样式（html2canvas 读屏幕样式，故单独写一份） */
+  body.exporting{ background:#fff; }
+  body.exporting .actions, body.exporting #out{ display:none !important; }
+  body.exporting .card{ border:none; box-shadow:none; break-inside:avoid; page-break-inside:avoid; }
+  body.exporting input[type=text], body.exporting textarea{ border:none; background:none; }
+  body.exporting .opt span{ border:none !important; background:none !important; color:#000 !important;
+        padding:1px 8px 1px 0; font-weight:400 !important; }
+  body.exporting .opt span::before{ content:"☐ "; }
+  body.exporting .opt input:checked + span::before{ content:"☑ "; }
 </style>
 </head>
 <body>
@@ -179,13 +188,30 @@
 
 <div class="actions">
   <button class="primary" onclick="genText()">生成 / 复制结果</button>
-  <button class="ghost" onclick="window.print()">导出 PDF</button>
+  <button class="ghost" onclick="exportPDF()">导出 PDF</button>
   <button class="ghost" onclick="clearAll()">清空</button>
 </div>
 <div id="out"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
 function val(id){ return (document.getElementById(id).value||'').trim(); }
+
+function exportPDF(){
+  if(typeof html2pdf==='undefined'){ alert('PDF 组件未加载（可能离线），将改用系统打印。'); window.print(); return; }
+  document.body.classList.add('exporting');
+  const name=((val('addr')||'看房清单').replace(/[\\/:*?"<>|]/g,' '))+'.pdf';
+  html2pdf().set({
+    margin:[10,10,12,10],
+    filename:name,
+    image:{type:'jpeg',quality:0.98},
+    html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+    pagebreak:{mode:['css','legacy']}
+  }).from(document.body).save()
+    .then(()=>document.body.classList.remove('exporting'))
+    .catch(()=>{ document.body.classList.remove('exporting'); window.print(); });
+}
 function radio(name){ const el=document.querySelector('input[name="'+name+'"]:checked'); return el?el.value:''; }
 function checks(sel){ return [...document.querySelectorAll(sel+' input:checked')].map(e=>e.value); }
 function marks(sel){ return [...document.querySelectorAll(sel+' input[type=checkbox]')].map(e=>e.value+(e.checked?'✓':'✗')).join('　'); }
